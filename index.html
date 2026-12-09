@@ -266,7 +266,7 @@ footer{padding-block:28px;color:var(--muted);display:flex;justify-content:space-
 <header class="hero">
   <div>
     <div class="status mono"><span class="dot"></span><span data-i18n="hero.status">Software Developer @ Electriduct · Pompano Beach, FL</span></div>
-    <h1 data-i18n="hero.h1">Software that<br>runs on <em>data.</em></h1>
+    <h1 data-i18n="hero.h1">AI that runs<br>on real <em>data.</em></h1>
     <p class="roles" data-i18n="hero.roles">AI Engineering · LLM Agents · Enterprise RAG · Data Automation · MSc Data Science</p>
     <div class="ctas">
       <a class="btn primary" href="#work" data-i18n="hero.cta1">See the work</a>
@@ -398,7 +398,7 @@ footer{padding-block:28px;color:var(--muted);display:flex;justify-content:space-
     <div class="num"><div class="v">2–3 wk</div><p data-i18n="n1">of manual comparison saved each time a tool runs</p></div>
     <div class="num"><div class="v">30K+</div><p data-i18n="n2">SKUs compared across 7 sales channels</p></div>
     <div class="num"><div class="v">967</div><p data-i18n="n3">direct calls a month tracked in my RingCentral dashboard</p></div>
-    <div class="num"><div class="v">1.5M+</div><p data-i18n="n4">loan records modeled for credit risk in my MSc thesis</p></div>
+    <div class="num"><div class="v">88%</div><p data-i18n="n4">held-out accuracy of my MCP stock agent, on questions never used to iterate</p></div>
   </div>
 </section>
 
@@ -437,7 +437,7 @@ let lang=store.get('lang')==='es'?'es':'en';
 const T={
  "nav.about":["About","Sobre mí"],"nav.stack":["Stack","Stack"],"nav.work":["Work","Proyectos"],"nav.path":["Path","Trayectoria"],"nav.numbers":["Numbers","Cifras"],"nav.contact":["Contact","Contacto"],
  "hero.status":["Software Developer @ Electriduct · Pompano Beach, FL","Software Developer @ Electriduct · Pompano Beach, FL"],
- "hero.h1":["Software that<br>runs on <em>data.</em>","Software que<br>funciona con <em>datos.</em>"],
+ "hero.h1":["AI that runs<br>on real <em>data.</em>","IA que funciona<br>con <em>datos reales.</em>"],
  "hero.roles":["AI Engineering · LLM Agents · Enterprise RAG · Data Automation · MSc Data Science","AI Engineering · Agentes LLM · RAG empresarial · Automatización de datos · Máster en Ciencia de Datos"],
  "hero.cta1":["See the work","Ver proyectos"],"hero.cta2":["Let's talk","Hablemos"],
  "hero.s1":["tools in production","herramientas en producción"],"hero.s2":["sales channels synced","canales de venta sincronizados"],"hero.s3":["saved per run","ahorradas por ejecución"],
@@ -456,7 +456,7 @@ const T={
  "path.h2":["The path so <em>far.</em>","El camino hasta <em>ahora.</em>"],"path.lead":["Roles and education, most recent first.","Puestos y formación, del más reciente al más antiguo."],
  "nums.h2":["Proof, in <em>numbers.</em>","Resultados, en <em>cifras.</em>"],
  "n1":["of manual comparison saved each time a tool runs","de comparación manual ahorradas en cada ejecución"],"n2":["SKUs compared across 7 sales channels","SKUs comparados en 7 canales de venta"],
- "n3":["direct calls a month tracked in my RingCentral dashboard","llamadas directas al mes registradas en mi dashboard de RingCentral"],"n4":["loan records modeled for credit risk in my MSc thesis","registros de préstamos modelados para riesgo de crédito en mi TFM"],
+ "n3":["direct calls a month tracked in my RingCentral dashboard","llamadas directas al mes registradas en mi dashboard de RingCentral"],"n4":["held-out accuracy of my MCP stock agent, on questions never used to iterate","precisión en held-out de mi agente MCP de stock, con preguntas nunca usadas para iterar"],
  "cv":["Résumé (PDF) ↗","CV (PDF) ↗"],
  "off.ey":["OFF THE CLOCK","FUERA DEL TRABAJO"],"off.h2":["Off the <em>clock.</em>","Fuera del <em>reloj.</em>"],
  "off.m":["Miami Marathon","Maratón de Miami"],"off.mp":["17-week plan with two gym days a week. Previous marathon: Elche-Alicante in 3:42.","Plan de 17 semanas con dos días de gimnasio. Maratón anterior: Elche-Alicante en 3:42."],
@@ -473,7 +473,7 @@ const t=k=>(T[k]||[k,k])[lang==='es'?1:0];
 const P=[
  {id:"mcp",when:["Electriduct · Sep–Oct 2026","Electriduct · sep–oct 2026"],t:["QoH 3D & MCP Server","QoH 3D y servidor MCP"],
   p:["Stock levels lived in tables that were hard to read, and nobody could ask questions about them in plain language.","Los niveles de stock vivían en tablas difíciles de leer y nadie podía preguntarles en lenguaje natural."],
-  s:["A 3D view of quantity on hand plus an MCP server over the QoH tool, so an AI assistant can query stock in plain language. The public repo rebuilds the agent on synthetic data with an eval suite: deterministic graders, groundedness checks and an LLM judge validated against human labels. Each column is a SKU: height is quantity on hand and color shows its position against the reorder point.","Una vista 3D del stock disponible y un servidor MCP sobre la herramienta QoH para que un asistente de IA consulte el stock en lenguaje natural. El repo público reconstruye el agente con datos sintéticos y una suite de evals: graders deterministas, control de groundedness y un juez LLM validado contra etiquetas humanas. Cada columna es un SKU: la altura es el stock disponible y el color indica su posición frente al punto de pedido."],
+  s:["A 3D view of quantity on hand plus an MCP server over the QoH tool, so an AI assistant can query stock in plain language. The public repo is a rebuild on synthetic data with a local model (not the production agent, no company data), plus an eval suite: deterministic graders, groundedness checks and an LLM judge validated against human labels. Each column is a SKU: height is quantity on hand and color shows its position against the reorder point.","Una vista 3D del stock disponible y un servidor MCP sobre la herramienta QoH para que un asistente de IA consulte el stock en lenguaje natural. El repo público es una reconstrucción con datos sintéticos y un modelo local (no el agente de producción ni datos de la empresa), con una suite de evals: graders deterministas, control de groundedness y un juez LLM validado contra etiquetas humanas. Cada columna es un SKU: la altura es el stock disponible y el color indica su posición frente al punto de pedido."],
   i:[["Ask “which SKUs are below safety stock?” and get an answer","Warehouse layout readable at a glance","Public evals (local qwen2.5:7b via Ollama): 71% → 100% on the dev set, one change per experiment, and 88% on a held-out set never used to iterate (75% raw)","LLM judge checked against 53 human labels: not reliable yet (kappa 0.40), so deterministic graders decide"],["Pregunta “¿qué SKUs están bajo el stock de seguridad?” y obtén respuesta","Distribución del almacén legible de un vistazo","Evals públicos (qwen2.5:7b local con Ollama): del 71 % al 100 % en desarrollo, un cambio por experimento, y 88 % en un held-out nunca usado para iterar (75 % en bruto)","Juez LLM contrastado con 53 etiquetas humanas: aún no es fiable (kappa 0,40), así que deciden los graders deterministas"]],
   tags:["MCP","LLM evals","Python","Ollama","JavaScript"],sk:"mcp",code:"https://github.com/AdelardoLopez/qoh-mcp-evals",vid:"qoh3d.mp4",poster:"qoh3d.jpg"},
  {id:"rag",when:["Personal · In progress · 2026","Personal · En curso · 2026"],t:["RAG Catalog Evals","RAG Catalog Evals"],
