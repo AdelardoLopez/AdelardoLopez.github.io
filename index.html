@@ -192,7 +192,7 @@ h2 em,h1 em{font-style:normal;color:var(--copper)}
 @media(max-width:480px){.psi div{grid-template-columns:1fr;gap:2px}}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tags span{font-family:var(--mono);font-size:.72rem;padding:3px 8px;border-radius:4px;background:var(--copper-soft);color:var(--copper)}
-.case .more{margin-top:14px;display:inline-block}
+.case .more{margin-top:14px;display:inline-block}.more+.more{margin-left:18px}
 .sketch{border:1px dashed var(--line);border-radius:12px;padding:14px;font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;flex-direction:column;gap:8px;align-self:start;background:var(--bg)}
 .sketch .ttl{color:var(--ink);display:flex;justify-content:space-between}
 .bar{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:8px}
@@ -464,7 +464,7 @@ const T={
  "c.h2":["Let's wire something <em>together.</em>","Conectemos algo <em>juntos.</em>"],"c.lead":["Open to remote data engineering and BI roles.","Abierto a puestos remotos de ingeniería de datos y BI."],
  "c.copy":["Copy email","Copiar email"],"foot":["Back to top ↑","Volver arriba ↑"],
  "used":["Wired into","Conectado en"],"pick":["Select a port to see which projects use it.","Selecciona un puerto para ver qué proyectos lo usan."],"none":["Day-to-day work as a systems engineer at Cableworld (2022–2026) and at Electriduct.","Trabajo diario como ingeniero de sistemas en Cableworld (2022–2026) y en Electriduct."],
- "P":["Problem","Problema"],"S":["Solution","Solución"],"I":["Impact","Impacto"],"all":["All","Todo"],"code":["View code on GitHub ↗","Ver código en GitHub ↗"],
+ "P":["Problem","Problema"],"S":["Solution","Solución"],"I":["Impact","Impacto"],"all":["All","Todo"],"code":["View code on GitHub ↗","Ver código en GitHub ↗"],"post":["See the LinkedIn post ↗","Ver el post en LinkedIn ↗"],
  "race":["days to race · Jan 25, 2027","días para la carrera · 25 ene 2027"],"copied":["Copied","Copiado"],"sel":["Selected, press Ctrl+C","Seleccionado, pulsa Ctrl+C"]
 };
 const t=k=>(T[k]||[k,k])[lang==='es'?1:0];
@@ -505,7 +505,22 @@ const P=[
   p:["Estimate the probability of default on Lending Club loans: 1.5M+ records, 145 variables and a default rate of about 1%.","Estimar la probabilidad de impago en préstamos de Lending Club: más de 1,5 M de registros, 145 variables y una tasa de impago de ~1%."],
   s:["Handled the class imbalance with class weighting, compared Random Forest and XGBoost, and deployed XGBoost in a Gradio app with SHAP explanations per prediction.","Traté el desbalanceo con pesos de clase, comparé Random Forest y XGBoost, y desplegué XGBoost en una app Gradio con explicaciones SHAP por predicción."],
   i:[["Caught target leakage that inflated the first model to a near-perfect AUC, and rebuilt it with application-time data only (realistic AUC 0.65)","Each prediction returns a default probability and a 10-decile risk tier mapped to credit policy"],["Detecté fuga de información que inflaba el primer modelo a un AUC casi perfecto y lo reconstruí solo con datos del momento de la solicitud (AUC realista 0,65)","Cada predicción devuelve probabilidad de impago y un tramo de riesgo en 10 deciles ligado a la política de crédito"]],
-  tags:["Python","scikit-learn","XGBoost","SHAP","Gradio"],sk:"tfm",code:"https://github.com/AdelardoLopez/TFM"}
+  tags:["Python","scikit-learn","XGBoost","SHAP","Gradio"],sk:"tfm",code:"https://github.com/AdelardoLopez/TFM"},
+ {id:"aihq",when:["Personal · 2026","Personal · 2026"],t:["AI-HQ: an AI Project Manager","AI-HQ: jefe de proyectos con IA"],
+  p:["Too many projects at once, each with its own context, and no single place to see what was moving, what was blocked or what was waiting for my review.","Demasiados proyectos a la vez, cada uno con su contexto, y ningún sitio donde ver qué avanzaba, qué estaba bloqueado o qué esperaba mi revisión."],
+  s:["Claude Code as an orchestrator: it detects which project each message is about, loads that project's context (a CLAUDE.md and a status.json per project) and delegates the work to a subagent. A standard-library Python CLI updates state with atomic writes so the JSON never breaks, hooks switch each project's “working now” light on and off, and a local web dashboard shows every project, pending reviews and an anti-scatter system: one yearly mission, a boss of the month and at most 3 quests a day.","Claude Code como orquestador: detecta de qué proyecto va cada mensaje, carga su contexto (un CLAUDE.md y un status.json por proyecto) y delega el trabajo en un subagente. Una CLI en Python, solo con la librería estándar, actualiza el estado con escrituras atómicas para que el JSON nunca se rompa; unos hooks encienden y apagan el “trabajando ahora” de cada proyecto, y un dashboard web local muestra todos los proyectos, las revisiones pendientes y un sistema anti-dispersión: una misión anual, un jefe del mes y como mucho 3 misiones al día."],
+  i:[["Status, next step and blockers of every project in one dashboard","Work waiting for my review surfaces on its own instead of getting lost in chats","Focus by design: a frozen project only comes back if another one is frozen in exchange"],["Estado, siguiente paso y bloqueos de cada proyecto en un solo dashboard","Lo que espera mi revisión aparece solo en lugar de perderse en chats","Foco por diseño: un proyecto congelado solo vuelve si se congela otro a cambio"]],
+  tags:["Claude Code","Subagents","Hooks","Python","JavaScript"],sk:"aihq"},
+  {id:"watch",when:["Client project · Nov 2026","Proyecto para cliente · nov 2026"],t:["Stock Catalog for a Watch Reseller","Catálogo de stock para un comercio de relojes"],
+  p:["A pre-owned watch shop had its stock scattered across a pinned Telegram list, Wallapop listings and WhatsApp, with no single source of truth. Every change (sold, back in stock) depended on the developer.","Un comercio de relojes de segunda mano tenía el stock repartido entre una lista fijada en Telegram, anuncios de Wallapop y WhatsApp, sin una única fuente de verdad. Cada cambio (vendido, vuelve a stock) dependía del desarrollador."],
+  s:["A static HTML/JS site that reads a Google Sheet live, fed by a form, so the client updates the inventory on their own without touching code. Each item has a WhatsApp button with a prefilled message, photos are served as separate files so the page loads fast, and it's hosted on GitHub Pages under the client's own subdomain via CNAME.","Una web estática en HTML/JS que lee en vivo un Google Sheet alimentado por un formulario, de modo que el cliente actualiza el inventario él solo sin tocar código. Cada artículo tiene un botón de WhatsApp con el mensaje prellenado, las fotos se sirven como archivos aparte para que cargue rápido y está alojada en GitHub Pages con subdominio propio por CNAME."],
+  i:[["The client manages stock on their own","Zero maintenance after handover","One source of truth instead of three channels"],["El cliente gestiona el stock en autonomía","Cero mantenimiento tras la entrega","Una única fuente de verdad en lugar de tres canales"]],
+  tags:["HTML/CSS","JavaScript","Google Sheets","GitHub Pages"],sk:"watch"},
+ {id:"nil",when:["Personal concept · Dec 2026","Concepto personal · dic 2026"],t:["Nil Ojeda World","Nil Ojeda World"],
+  p:["What would a creator's website look like if his projects were a world to explore instead of a list of links? An unsolicited concept for creator Nil Ojeda.","¿Cómo sería la web de un creador si sus proyectos fueran un mundo que explorar en lugar de una lista de enlaces? Un concepto no solicitado para el creador Nil Ojeda."],
+  s:["An interactive 3D planet built with Three.js in a single index.html, where each of his projects is a continent. A personal concept: not a commission and not his official website.","Un planeta 3D interactivo hecho con Three.js en un solo index.html, donde cada uno de sus proyectos es un continente. Un concepto personal: ni un encargo ni su web oficial."],
+  i:[["The LinkedIn post presenting it went viral","The whole experience ships as one file, no build step"],["El post de LinkedIn que lo presentaba se hizo viral","Toda la experiencia cabe en un solo archivo, sin build"]],
+  tags:["Three.js","WebGL","JavaScript","HTML/CSS"],sk:"nil",code:"https://github.com/AdelardoLopez/nilojeda-world",post:"https://lnkd.in/p/eG3kp7pA"}
 ];
 const SK={
  price:()=>`<span class="ttl"><span>sku / price-diff</span><span>today</span></span>
@@ -535,6 +550,21 @@ SKU list with locations</div>`,
   <span>P(default) + risk tier 1–10</span>
   <div class="bar"><i style="width:72%"></i>dti ↑</div><div class="bar"><i style="width:55%"></i>int_rate ↑</div><div class="bar alt"><i style="width:38%"></i>income ↓</div>
   <span class="flag">SHAP contribution per prediction</span>`,
+ aihq:()=>`<span class="ttl"><span>hq / factories</span><span class="ok">● working now</span></span>
+  <div class="term"><span class="p">›</span> python hq.py list
+<span class="ok">ok</span> every status.json valid</div>
+  <div class="bar"><i style="width:100%"></i>mission</div><div class="bar"><i style="width:60%"></i>monthly boss</div><div class="bar alt"><i style="width:66%"></i>quests 2 / 3</div>
+  <span class="flag">reviews waiting for you surface here</span>`,
+ watch:()=>`<span class="ttl"><span>catalog / stock</span><span class="ok">● live sheet</span></span>
+  <div class="grid3"><div>Item 01<br>OK</div><div class="bad">Item 02<br>sold</div><div>Item 03<br>OK</div></div>
+  <div class="term"><span class="p">›</span> form → sheet → site
+<span class="ok">ok</span> no code changes</div>
+  <span class="flag">WhatsApp button per item</span>`,
+ nil:()=>`<span class="ttl"><span>three.js / planet</span><span>1 file</span></span>
+  <svg viewBox="0 0 220 120" width="100%" aria-hidden="true"><circle cx="110" cy="60" r="50" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <ellipse cx="110" cy="60" rx="22" ry="50" fill="none" stroke="var(--line)"/><ellipse cx="110" cy="60" rx="50" ry="16" fill="none" stroke="var(--line)"/>
+  <path d="M84 40 q10-10 22-4 q6 8-4 14 q-12 4-18-10z" fill="var(--copper)"/><path d="M118 66 q14-6 22 4 q-2 12-16 12 q-10-4-6-16z" fill="var(--copper)"/><path d="M92 80 q6-4 10 2 q-2 6-8 4z" fill="var(--muted)"/></svg>
+  <span class="flag">one continent per project</span>`,
 };
 
 /* ---------- stack ---------- */
@@ -572,7 +602,8 @@ function renderCases(){
     <dl class="psi"><div><dt>${t('P')}</dt><dd>${p.p[L]}</dd></div><div><dt>${t('S')}</dt><dd>${p.s[L]}</dd></div>
     <div><dt>${t('I')}</dt><dd><ul>${p.i[L].map(x=>`<li>${x}</li>`).join('')}</ul></dd></div></dl>
     <div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div>
-    ${p.code?`<a class="more" href="${p.code}" target="_blank" rel="noopener">${t('code')}</a>`:''}</div>
+    ${p.code?`<a class="more" href="${p.code}" target="_blank" rel="noopener">${t('code')}</a>`:''}
+    ${p.post?`<a class="more" href="${p.post}" target="_blank" rel="noopener">${t('post')}</a>`:''}</div>
     ${p.vid?'':`<div class="sketch" aria-hidden="true">${SK[p.sk]()}</div>`}`;
   $('#case').classList.toggle('has-media',!!p.vid);
   if(p.vid){const m=document.createElement('div');m.className='media';
